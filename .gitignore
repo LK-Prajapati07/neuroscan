@@ -1,75 +1,64 @@
 
-# =========================
-# FRONTEND - Node / React
-# =========================
-Frontend/node_modules/
-Frontend/dist/
-Frontend/.env
-Frontend/.env.local
-Frontend/.env.development.local
-Frontend/.env.production.local
+# ==========================================
+# NEUROSCAN - GIT IGNORE
+# ==========================================
 
-# =========================
-# BACKEND - Python
-# =========================
-Backend/venv/
-Backend/.venv/
-Backend/env/
-Backend/__pycache__/
-Backend/**/__pycache__/
-Backend/*.py[cod]
-Backend/.pytest_cache/
-Backend/.mypy_cache/
-Backend/.ruff_cache/
+# ---------- Frontend ----------
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
 
-# =========================
-# ENVIRONMENT VARIABLES
-# =========================
+# ---------- Backend ----------
+backend/venv/
+backend/.venv/
+backend/env/
+backend/__pycache__/
+backend/**/__pycache__/
+
+# ---------- Python Cache ----------
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ---------- Environment Variables ----------
 .env
 .env.*
 !.env.example
 
-# =========================
-# JUPYTER NOTEBOOKS
-# =========================
-.ipynb_checkpoints/
-
-# =========================
-# MODEL TRAINING CHECKPOINTS
-# =========================
-*.ckpt
-*.pt
+# ---------- Model Checkpoints ----------
+# Ignore model files by default
 *.pth
+*.pt
+*.ckpt
 *.h5
 *.keras
 *.onnx
 
-# =========================
-# DATASETS
-# =========================
-Dataset/
+# Allow NeuroScan backend model artifacts
+!backend/artifacts/
+!backend/artifacts/*.pth
+
+# ---------- Datasets ----------
 dataset/
+Dataset/
 data/
 *.zip
 
-# =========================
-# LOGS
-# =========================
+# ---------- Jupyter ----------
+.ipynb_checkpoints/
+
+# ---------- Logs ----------
 *.log
 logs/
 
-# =========================
-# IDE / EDITORS
-# =========================
+# ---------- IDE ----------
 .vscode/
 .idea/
 
-# =========================
-# OPERATING SYSTEM
-# =========================
+# ---------- Operating System ----------
 .DS_Store
 Thumbs.db
 desktop.ini
-# Allow required model checkpoints
-!Backend/artifacts/
-!Backend/artifacts/*.pth

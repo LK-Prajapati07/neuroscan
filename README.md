@@ -1,28 +1,92 @@
-# NeuroScan
+# NeuroScan – Setup & Installation Guide
 
-## 1. Model file
-Notebook mein training ke baad `best_brain_tumor_cnn.pth` banti hai. Colab se download karein:
+## 1. Download the Trained Model
 
-    from google.colab import files
-    files.download("best_brain_tumor_cnn.pth")
+After completing model training in your Jupyter Notebook or Google Colab, download the generated model file:
 
-Ise `backend/` folder mein rakhein.
+**Model file:** `best_brain_tumor_cnn.pth`
 
-## 2. Backend (terminal 1)
-    cd backend
-    python -m venv venv
-    venv\Scripts\activate        # Mac/Linux: source venv/bin/activate
-    pip install -r requirements.txt
-    uvicorn main:app --reload
+Run the following code in Google Colab:
 
-API docs: http://localhost:8000/docs
+```python
+from google.colab import files
+files.download("best_brain_tumor_cnn.pth")
+```
 
-## 3. Frontend (terminal 2, Node 18+)
-    cd frontend
-    npm install
-    npm run dev
+Once downloaded, place the model file inside the `backend/` directory.
 
-Browser mein http://localhost:5173 kholein.
+## 2. Start the Backend
 
-## Deploy karte waqt
-Frontend mein `VITE_API_URL` set karein aur `main.py` ke `allow_origins` mein apna frontend URL add karein.
+Open your first terminal and navigate to the backend directory:
+
+```bash
+cd backend
+```
+
+Create and activate a virtual environment:
+
+```bash
+python -m venv venv
+venv\Scripts\activate
+```
+
+For macOS/Linux:
+
+```bash
+source venv/bin/activate
+```
+
+Install the required dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Start the FastAPI development server:
+
+```bash
+uvicorn main:app --reload
+```
+
+**Backend API:** http://localhost:8000
+
+**API Documentation:** http://localhost:8000/docs
+
+## 3. Start the Frontend
+
+Open a second terminal and navigate to the frontend directory:
+
+```bash
+cd frontend
+```
+
+Install the required packages:
+
+```bash
+npm install
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+Open the application in your browser:
+
+**Frontend:** http://localhost:5173
+
+## 4. Deployment Configuration
+
+Before deploying NeuroScan, configure the following:
+
+1. Set the `VITE_API_URL` environment variable to your deployed backend API URL.
+2. Update the `allow_origins` configuration in `backend/main.py` to include your deployed frontend URL.
+3. Ensure the trained `.pth` model file is available to the backend.
+4. Deploy the frontend and backend separately using their respective hosting platforms.
+
+**Note:** GitHub Pages supports static frontend hosting only. The FastAPI backend must be deployed separately on a server that supports Python applications.
+
+---
+
+**NeuroScan is now ready for local development and deployment.**

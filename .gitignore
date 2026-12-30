@@ -1,0 +1,75 @@
+
+# =========================
+# FRONTEND - Node / React
+# =========================
+Frontend/node_modules/
+Frontend/dist/
+Frontend/.env
+Frontend/.env.local
+Frontend/.env.development.local
+Frontend/.env.production.local
+
+# =========================
+# BACKEND - Python
+# =========================
+Backend/venv/
+Backend/.venv/
+Backend/env/
+Backend/__pycache__/
+Backend/**/__pycache__/
+Backend/*.py[cod]
+Backend/.pytest_cache/
+Backend/.mypy_cache/
+Backend/.ruff_cache/
+
+# =========================
+# ENVIRONMENT VARIABLES
+# =========================
+.env
+.env.*
+!.env.example
+
+# =========================
+# JUPYTER NOTEBOOKS
+# =========================
+.ipynb_checkpoints/
+
+# =========================
+# MODEL TRAINING CHECKPOINTS
+# =========================
+*.ckpt
+*.pt
+*.pth
+*.h5
+*.keras
+*.onnx
+
+# =========================
+# DATASETS
+# =========================
+Dataset/
+dataset/
+data/
+*.zip
+
+# =========================
+# LOGS
+# =========================
+*.log
+logs/
+
+# =========================
+# IDE / EDITORS
+# =========================
+.vscode/
+.idea/
+
+# =========================
+# OPERATING SYSTEM
+# =========================
+.DS_Store
+Thumbs.db
+desktop.ini
+# Allow required model checkpoints
+!Backend/artifacts/
+!Backend/artifacts/*.pth
